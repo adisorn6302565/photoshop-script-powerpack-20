@@ -106,42 +106,6 @@
    - บางสคริปต์จะให้เลือกโฟลเดอร์ (เช่น Auto Color Correction, Contact Sheet)
 4. **รอผลลัพธ์:** สคริปต์จะแจ้งเตือนเมื่อทำงานเสร็จสิ้นด้วยข้อความ Alert
 
----
-
-## 🏗️ โครงสร้างการทำงานและ Data Flow
-
-แผนภาพด้านล่างแสดงกระบวนการทำงานทั่วไปของสคริปต์ในชุดนี้:
-
-```mermaid
-graph TD
-    Start([Start Script]) --> CheckEnv{Check Environment}
-    CheckEnv -- No Doc Open --> ErrorAlert[Alert: Please open document]
-    ErrorAlert --> End([End])
-    
-    CheckEnv -- Doc Open / Ready --> UserInput{User Input Needed?}
-    
-    UserInput -- Yes --> ShowDialog[Show Dialog / Folder Select]
-    ShowDialog -- Cancel --> End
-    ShowDialog -- OK --> ProcessData[Process Data / Parameters]
-    
-    UserInput -- No --> ProcessData
-    
-    ProcessData --> LoopStart{Loop / Process}
-    
-    LoopStart -- Batch Files --> OpenFile[Open File]
-    OpenFile --> Action[Perform Action\n(Resize, Filter, Layer Ops)]
-    Action --> SaveClose[Save & Close]
-    SaveClose --> LoopStart
-    
-    LoopStart -- Single Doc --> DocAction[Modify Active Document]
-    DocAction --> LoopEnd
-    
-    LoopStart -- Finished --> LoopEnd
-    
-    LoopEnd --> SuccessAlert[Alert: Task Complete]
-    SuccessAlert --> End
-```
-
 **คำอธิบาย:**
 1. **Start:** เริ่มต้นทำงานเมื่อผู้ใช้สั่งรัน
 2. **Check Environment:** ตรวจสอบว่าเปิด Photoshop อยู่หรือไม่ หรือมีไฟล์งานเปิดอยู่หรือไม่
@@ -166,13 +130,3 @@ graph TD
 
 โปรเจกต์นี้เผยแพร่ภายใต้สัญญาอนุญาตแบบ **MIT License**
 อนุญาตให้ใช้งาน ดัดแปลง และแจกจ่ายได้ฟรี ทั้งเพื่อการศึกษาและเชิงพาณิชย์
-
----
-
-## 👨‍💻 ผู้จัดทำ (Author)
-
-**Developed by:** [GitHub Copilot / Your Name]
-**Tools:** Visual Studio Code, Adobe ExtendScript Toolkit
-
----
-*สร้างขึ้นด้วยความตั้งใจเพื่อชาวกราฟิกดีไซน์เนอร์ทุกคน* ❤️
