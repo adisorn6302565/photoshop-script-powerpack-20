@@ -1,0 +1,3 @@
+#target photoshop
+app.bringToFront();
+(function(){try{if(!app.documents.length)throw Error('Open a document first.');var d=app.activeDocument,fld=Folder.selectDialog('Choose output folder');if(!fld)return;var count=0;for(var i=0;i<d.layerSets.length;i++){var g=d.layerSets[i],c=d.duplicate();for(var j=0;j<c.layers.length;j++)c.layers[j].visible=(c.layers[j].name===g.name);var f=new File(fld+'/'+g.name.replace(/[\\\/:*?"<>|]/g,'_')+'.png'),o=new PNGSaveOptions();c.saveAs(f,o,true,Extension.LOWERCASE);c.close(SaveOptions.DONOTSAVECHANGES);count++;}alert('Exported '+count+' top-level groups.');}catch(e){alert('Batch group export: '+e.message);}}());

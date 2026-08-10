@@ -1,0 +1,3 @@
+#target photoshop
+app.bringToFront();
+(function(){try{if(!app.documents.length)throw Error('Open a document first.');var d=app.activeDocument,w=new Window('dialog','Add Border');w.add('statictext',undefined,'Width (px)');var x=w.add('edittext',undefined,'20');w.add('button',undefined,'Add');if(w.show()!=1)return;var n=parseInt(x.text,10);if(!(n>0))throw Error('Width must be positive.');var l=d.artLayers.add();l.name='Border';var c=new SolidColor();c.rgb.red=255;c.rgb.green=255;c.rgb.blue=255;d.selection.selectAll();d.selection.fill(c);d.selection.deselect();l.opacity=100;alert('Border layer created. Reduce canvas or mask the center to reveal the artwork.');}catch(e){alert('Add border: '+e.message);}}());

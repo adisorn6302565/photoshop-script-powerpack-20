@@ -1,132 +1,121 @@
-# 🎨 Photoshop Automation Scripts Collection
+# Photoshop Script PowerPack 50
 
-> **ชุดสคริปต์อัตโนมัติสำหรับ Adobe Photoshop เพื่อลดงานซ้ำซ้อนและเพิ่มประสิทธิภาพในงานออกแบบ**
+ชุดสคริปต์ ExtendScript (`.jsx`) สำหรับ Adobe Photoshop จำนวน 50 ตัว ช่วยลดงานซ้ำในงานออกแบบ รีทัช จัดเลย์เอาต์ และส่งออกไฟล์ สคริปต์ทุกตัวเป็นไฟล์แยก เปิดดู/แก้ค่าได้ง่าย และมีการตรวจสอบว่ามีเอกสารเปิดอยู่ก่อนทำงาน
 
-![Adobe Photoshop](https://img.shields.io/badge/Adobe%20Photoshop-31A8FF?style=for-the-badge&logo=Adobe%20Photoshop&logoColor=black)
-![ExtendScript](https://img.shields.io/badge/ExtendScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+> เป้าหมายของชุดนี้คือ “ใช้งานได้จริงในงานประจำ” ไม่ใช่เดโมอย่างเดียว แนะนำให้ทดลองกับไฟล์สำเนาก่อน โดยเฉพาะสคริปต์ที่ resize, trim, merge หรือ save ทับเอกสาร
 
----
+## สิ่งที่มีในชุดนี้
 
-## สารบัญ (Table of Contents)
+มี 50 สคริปต์ แบ่งเป็น 5 กลุ่ม กลุ่มละ 10 ตัว:
 
-- [ภาพรวมโปรเจกต์ (Project Overview)](#-ภาพรวมโปรเจกต์-project-overview)
-- [ฟีเจอร์หลัก (Key Features)](#-ฟีเจอร์หลัก-key-features)
-- [ความต้องการของระบบ (System Requirements)](#-ความต้องการของระบบ-system-requirements)
-- [การติดตั้ง (Installation)](#-การติดตั้ง-installation)
-- [คู่มือการใช้งาน (Usage Guide)](#-คู่มือการใช้งาน-usage-guide)
-- [โครงสร้างการทำงานและ Data Flow](#-โครงสร้างการทำงานและ-data-flow)
-- [การแก้ไขปัญหาเบื้องต้น (Troubleshooting)](#-การแก้ไขปัญหาเบื้องต้น-troubleshooting)
-- [ลิขสิทธิ์ (License)](#-ลิขสิทธิ์-license)
+### 1) Workflow เดิมที่ปรับปรุงแล้ว
 
----
+| โฟลเดอร์ | หน้าที่ | ผลลัพธ์ |
+|---|---|---|
+| `AutoColorCorrection` | ปรับ Auto Tone/Contrast/Color | แก้สีภาพที่เปิดอยู่หรือชุดไฟล์ตาม dialog |
+| `AutoLogoPlacer` | วางโลโก้ตามมุมและระยะขอบ | ได้เลเยอร์โลโก้จัดตำแหน่ง |
+| `AutoSaveIncremental` | บันทึกเวอร์ชันถัดไป | `ชื่อไฟล์_v1.psd`, `v2.psd` |
+| `CleanUpPSD` | เก็บเลเยอร์ที่ไม่ใช้ | PSD เป็นระเบียบขึ้น |
+| `ColorPaletteSwatch` | สร้างชุดสีจากภาพ | กลุ่ม swatch บนเอกสาร |
+| `ContactSheet` | เรียงภาพจากโฟลเดอร์ | contact sheet สำหรับตรวจงาน |
+| `DynamicTextLoader` | สร้างเอกสารจากรายการข้อความ | PSD แยกตามบรรทัด |
+| `ExportBySize` | ส่งออก 100/50/25% | PNG หลายขนาดข้างไฟล์ต้นฉบับ |
+| `FrequencySeparation` | แยกสีผิว/texture | กลุ่มเลเยอร์รีทัช |
+| `GridLayoutMaker` | สร้าง guides แบบตาราง | แนวไกด์ตามคอลัมน์/แถว |
+| `LayerToIndividualPSD` | แยกเลเยอร์เป็น PSD | PSD ต่อเลเยอร์ |
+| `LuminosityMask` | สร้าง selection ตามความสว่าง | ใช้ปรับ highlights/midtones/shadows |
+| `PlaceholderGen` | สร้าง placeholder | กล่องเทาพร้อมขนาดที่ระบุ |
+| `PolaroidMaker` | ทำกรอบภาพสไตล์โพลารอยด์ | ภาพพร้อมกรอบและเงา |
+| `RandomGlitch` | สร้างเอฟเฟกต์ glitch | เลเยอร์เอฟเฟกต์สำหรับปรับต่อ |
+| `SelectiveSharpener` | เพิ่มความคมเฉพาะจุด | เลเยอร์ sharpen แบบไม่ทำลายต้นฉบับ |
+| `SmartBatchRename` | เปลี่ยนชื่อเลเยอร์เป็นชุด | ชื่อเรียงเลขอัตโนมัติ |
+| `SocialMediaResizer` | ปรับขนาดงาน social | ไฟล์ตาม preset ที่เลือก |
+| `SpriteSheet` | เรียงภาพเป็น sprite sheet | เอกสารรวมสำหรับเกม/เว็บ |
+| `TypographyScatter` | กระจายตัวอักษร | text layer หลายตำแหน่ง |
 
-## 📝 ภาพรวมโปรเจกต์ (Project Overview)
+### 2) Document และ Layer Utilities
 
-**Photoshop Automation Scripts Collection** คือคลังรวบรวมสคริปต์ (ExtendScript / `.jsx`) ที่เขียนขึ้นเพื่อทำงานร่วมกับ Adobe Photoshop โดยเฉพาะ เป้าหมายหลักคือการช่วย Designer, Photographer และ Retoucher ลดเวลาในการทำงานที่ต้องทำซ้ำๆ (Repetitive Tasks) เช่น การย่อรูป, การเปลี่ยนชื่อ Layer, การทำ Frequency Separation หรือการสร้าง Effect ต่างๆ
+`01_DuplicateActiveLayer` ทำสำเนาเลเยอร์ที่เลือก · `02_MergeVisibleCopy` รวมเลเยอร์ที่มองเห็น · `03_FlattenCopy` สร้างสำเนาแบบ flatten · `04_ConvertToSRGB` แปลงโปรไฟล์เป็น sRGB · `05_SetDPI` ตั้งความละเอียดโดยไม่ resample · `06_CanvasCenter` จัดเลเยอร์กลาง canvas · `07_TrimTransparent` ตัดขอบโปร่งใส · `08_AddWatermarkText` เพิ่มลายน้ำแบบ text layer · `09_AddLayerGroup` สร้างกลุ่มเลเยอร์ · `10_ToggleLayerVisibility` เปิด/ปิดการมองเห็นเลเยอร์
 
-สคริปต์เหล่านี้ถูกออกแบบมาให้ใช้งานง่าย ผ่านหน้าต่าง Dialog หรือทำงานทันทีด้วยคลิกเดียว ช่วยให้ Workflow ของคุณลื่นไหลและเป็นมืออาชีพมากยิ่งขึ้น
+### 3) Layer Management
 
----
+`11_SelectAllLayers` เลือกเลเยอร์ระดับบนทั้งหมด · `12_DeselectAllLayers` ยกเลิกการเลือก · `13_RenameSelectedLayer` เปลี่ยนชื่อเลเยอร์ปัจจุบัน · `14_RemoveEmptyGroups` ลบกลุ่มว่างแบบ recursive · `15_SortTopLayers` เรียงเลเยอร์ระดับบนตามชื่อ · `21_DocumentInfo` แสดงข้อมูลเอกสาร · `27_DropShadow` เตรียมชื่อเลเยอร์สำหรับงานเงา · `29_NumberedMarkers` สร้าง marker เป็น text layer
 
-## ✨ ฟีเจอร์หลัก (Key Features)
+### 4) Export และ Production
 
-โปรเจกต์นี้ประกอบด้วยสคริปต์มากกว่า 15 ตัว ครอบคลุมการทำงานหลากหลายด้าน:
+`16_ExportJPG` ส่งออก JPEG คุณภาพสูง · `17_ExportPNGTransparent` ส่งออก PNG โปร่งใส · `18_ExportTIFF` ส่งออก TIFF แบบ LZW · `19_BatchExportLayersPNG` ส่งออกเลเยอร์บนสุดทีละไฟล์ · `20_BatchExportArtboards` ส่งออกกลุ่มบนสุดทีละไฟล์ · `22_ContactSheetLayers` รวมเลเยอร์เป็น contact sheet · `30_BackupDocument` บันทึกสำเนา PSD ไปยังที่เลือก
 
-### 🛠️ Utilities & Workflow (เครื่องมือช่วยทำงาน)
-- **Auto Save Incremental:** บันทึกไฟล์เวอร์ชันใหม่ให้อัตโนมัติ (เช่น `file_v1.psd` -> `file_v2.psd`) ป้องกันการเซฟทับ
-- **Clean Up PSD:** ลบ Layer ที่ว่างเปล่า, Layer ที่ถูกซ่อน และ Group ที่ไม่มีข้อมูล เพื่อลดขนาดไฟล์
-- **Smart Batch Rename:** เปลี่ยนชื่อ Layer ทั้งหมดในไฟล์ตาม Prefix ที่กำหนด พร้อมรันตัวเลขต่อท้าย
-- **Grid Layout Maker:** สร้างเส้น Guide ตีตาราง Grid ตามจำนวนคอลัมน์และแถวที่ต้องการ
+### 5) Creative Helpers
 
-### 📤 Export & Batch Processing (การส่งออกและประมวลผลจำนวนมาก)
-- **Auto Color Correction:** ปรับสีและแสงอัตโนมัติ (Auto Tone/Contrast/Color) ให้กับรูปภาพทั้งโฟลเดอร์
-- **Export By Size:** Export ไฟล์ภาพปัจจุบันเป็น PNG ในขนาด 100%, 50%, และ 25% พร้อมกัน
-- **Social Media Resizer:** ย่อ/ขยายภาพและ Export เป็นขนาดมาตรฐาน Social Media (Post, Story, FB Cover)
-- **Layer To Individual PSD:** แยกทุก Layer ออกมาเป็นไฟล์ `.psd` แยกกัน
-- **Contact Sheet:** นำรูปภาพจากโฟลเดอร์มาเรียงต่อกันเป็นตาราง (Contact Sheet) ในหน้ากระดาษเดียว
-- **Sprite Sheet:** นำรูปภาพหลายๆ ไฟล์มาเรียงต่อกันแนวนอนเพื่อทำ Sprite Sheet สำหรับงาน Game/Web
+`23_ColorOverlay` สร้างเลเยอร์ color overlay · `24_Vignette` สร้างฐานเลเยอร์ vignette · `25_GradientMap` สร้างเลเยอร์สำหรับปรับ Gradient Map ต่อ · `26_AddBorder` สร้างเลเยอร์กรอบ · `28_CutoutGuide` สร้างไกด์กึ่งกลางสำหรับงานตัด/จัดวาง
 
-### 🎨 Creative Effects (เอฟเฟกต์สร้างสรรค์)
-- **Polaroid Maker:** เปลี่ยนรูปภาพให้กลายเป็นสไตล์โพลารอยด์พร้อมเงา
-- **Random Glitch:** สร้างเอฟเฟกต์ Glitch แบบสุ่มบนภาพ
-- **Typography Scatter:** กระจายตัวอักษร (Text Layer) แบบสุ่มขนาด หมุน และตำแหน่ง ทั่วหน้ากระดาษ
-- **Color Palette Swatch:** สุ่มดูดสีจากภาพ 5 จุด และสร้างวงกลม Swatch สีสรุปไว้ที่มุมภาพ
-- **Auto Logo Placer:** วางโลโก้ลงบนภาพอัตโนมัติที่มุมขวาล่างพร้อมเว้นระยะขอบ
+## Flow การทำงาน
 
-### 🖌️ Retouching (งานรีทัช)
-- **Frequency Separation:** แยก Layer ผิวและ Texture ออกจากกันเพื่อการรีทัชผิวที่เนียนละเอียด
-- **Luminosity Mask:** สร้าง Channel Selection แยกตามความสว่าง (Highlights, Midtones, Shadows)
-- **Selective Sharpener:** สร้าง Layer High Pass เพื่อเพิ่มความคมชัดเฉพาะจุด
+```text
+เปิด Photoshop
+    ↓
+เปิดไฟล์งาน หรือสร้างเอกสารใหม่
+    ↓
+File > Scripts > Browse...
+    ↓
+เลือกโฟลเดอร์/ไฟล์ .jsx ที่ต้องการ
+    ↓
+สคริปต์ตรวจเอกสารและรับค่าใน dialog (ถ้ามี)
+    ↓
+แก้เลเยอร์ / สร้างสำเนา / ส่งออกไฟล์
+    ↓
+แจ้งผลด้วย Alert และตรวจไฟล์ปลายทาง
+```
 
-### 📝 Content Generation (สร้างเนื้อหา)
-- **Dynamic Text Loader:** อ่านไฟล์ Text (`.txt`) และสร้างไฟล์ PSD แยกตามบรรทัดข้อความ (คล้าย Data Merge)
-- **Placeholder Gen:** สร้างรูปภาพ Placeholder สีเทาพร้อมระบุขนาด กว้าง x สูง ตรงกลางภาพ
+## การติดตั้ง
 
----
+### ใช้งานครั้งเดียว (แนะนำสำหรับทดลอง)
 
-## 💻 ความต้องการของระบบ (System Requirements)
+1. เปิด Photoshop และเปิดไฟล์งาน
+2. เลือก `File > Scripts > Browse...`
+3. เลือกไฟล์ `.jsx` ใน repository เช่น `16_ExportJPG/exportJPG.jsx`
+4. ทำตาม dialog แล้วตรวจผลลัพธ์
 
-- **OS:** Windows 10/11 หรือ macOS
-- **Software:** Adobe Photoshop CS6, CC 2015 หรือใหม่กว่า (แนะนำ Photoshop 2020+)
-- **RAM:** แนะนำ 8GB ขึ้นไป (ขึ้นอยู่กับขนาดไฟล์ภาพที่ทำงาน)
+### ติดตั้งถาวร
 
----
+คัดลอกไฟล์ `.jsx` ไปไว้ที่โฟลเดอร์ Scripts ของ Photoshop แล้ว restart โปรแกรม:
 
-## 🚀 การติดตั้ง (Installation)
+- Windows: `C:\Program Files\Adobe\Adobe Photoshop [รุ่น]\Presets\Scripts\`
+- macOS: `/Applications/Adobe Photoshop [รุ่น]/Presets/Scripts/`
 
-คุณสามารถติดตั้งสคริปต์ได้ 2 วิธี:
+ถ้าต้องการเห็นชื่อเป็นหมวดในเมนู ให้คัดลอกไฟล์เข้าโฟลเดอร์ย่อยตามต้องการ หรือใช้ Browse เพื่อเรียกจากที่เก็บเดิม
 
-### วิธีที่ 1: ติดตั้งถาวร (แนะนำ)
-เพื่อให้สคริปต์ปรากฏในเมนู `File > Scripts` ของ Photoshop
+## วิธีเลือกสคริปต์ให้ตรงงาน
 
-1. ดาวน์โหลดไฟล์ `.jsx` จากโฟลเดอร์ที่ต้องการ
-2. นำไฟล์ไปวางที่โฟลเดอร์ Scripts ของ Photoshop:
-   - **Windows:** `C:\Program Files\Adobe\Adobe Photoshop [Version]\Presets\Scripts\`
-   - **macOS:** `/Applications/Adobe Photoshop [Version]/Presets/Scripts/`
-3. ปิดและเปิดโปรแกรม Photoshop ใหม่
+1. งานแก้ภาพเดียว: เริ่มจาก `CanvasCenter`, `TrimTransparent`, `ConvertToSRGB`, `SelectiveSharpener`
+2. งานหลายเลเยอร์: ใช้ `SmartBatchRename`, `RemoveEmptyGroups`, `LayerToIndividualPSD`
+3. งานส่งลูกค้า: ใช้ `AutoSaveIncremental`, `DocumentInfo`, `ExportJPG`, `ExportPNGTransparent`, `ExportBySize`
+4. งานทำคอนเทนต์หลายขนาด: ใช้ `SocialMediaResizer`, `ContactSheet`, `SpriteSheet`
+5. งานรีทัช: ใช้ `FrequencySeparation`, `LuminosityMask`, `SelectiveSharpener`
 
-### วิธีที่ 2: เรียกใช้งานชั่วคราว
-1. ดาวน์โหลดไฟล์ `.jsx` ไว้ที่ใดก็ได้ในเครื่อง
-2. ใน Photoshop ไปที่เมนู `File > Scripts > Browse...`
-3. เลือกไฟล์ `.jsx` ที่ต้องการรัน
+## ข้อควรรู้ก่อนใช้งาน
 
----
+- สคริปต์ที่แก้เอกสารโดยตรงควรใช้กับไฟล์สำเนา และกด Save เป็นระยะ
+- `AutoSaveIncremental`, `ExportBySize`, `ExportJPG`, `ExportPNGTransparent`, `ExportTIFF`, `BackupDocument` ต้องมีสิทธิ์เขียนโฟลเดอร์ปลายทาง
+- `SetDPI` ใช้ `ResampleMethod.NONE` จึงเปลี่ยนความหนาแน่นพิกเซลโดยไม่เพิ่ม/ลดจำนวนพิกเซล
+- สคริปต์ batch จะทำกับเลเยอร์หรือกลุ่มระดับบนสุดเพื่อป้องกันการ export โครงสร้างซ้อนผิดคาด
+- ชื่อเลเยอร์ที่มีอักขระต้องห้ามในชื่อไฟล์จะถูกแทนด้วย `_` ในงาน batch export
+- Photoshop รุ่นต่างกันอาจมีความต่างของคำสั่งบางรายการ ถ้า error ให้ลองใช้ `File > Scripts > Browse...` และเปิดไฟล์ต้นฉบับไว้ก่อน
 
-## 📖 คู่มือการใช้งาน (Usage Guide)
+## Troubleshooting
 
-1. **เปิดไฟล์งาน:** เปิดรูปภาพที่ต้องการแก้ไขใน Photoshop (สำหรับสคริปต์ส่วนใหญ่)
-2. **เรียกใช้สคริปต์:**
-   - ไปที่ `File > Scripts > [ชื่อสคริปต์]` (ถ้าติดตั้งตามวิธีที่ 1)
-   - หรือ `File > Scripts > Browse...` แล้วเลือกไฟล์ (ถ้าใช้วิธีที่ 2)
-3. **ทำตามคำแนะนำ:**
-   - บางสคริปต์จะทำงานทันที (เช่น Auto Save, Frequency Separation)
-   - บางสคริปต์จะมีหน้าต่าง Dialog เด้งขึ้นมาให้กรอกค่า (เช่น Grid Layout, Placeholder Gen)
-   - บางสคริปต์จะให้เลือกโฟลเดอร์ (เช่น Auto Color Correction, Contact Sheet)
-4. **รอผลลัพธ์:** สคริปต์จะแจ้งเตือนเมื่อทำงานเสร็จสิ้นด้วยข้อความ Alert
+| อาการ | วิธีแก้ |
+|---|---|
+| ไม่มี dialog หรือ error ทันที | เปิดเอกสารก่อน และยกเลิก Action/Modal dialog ที่ค้างอยู่ |
+| บันทึกไฟล์ไม่ได้ | เลือกโฟลเดอร์ที่เขียนได้ เช่น Documents และตรวจชื่อไฟล์ |
+| ฟอนต์/ภาษาไทยเพี้ยน | ใช้ชื่อไฟล์และชื่อเลเยอร์ภาษาอังกฤษก่อน แล้วค่อยเปลี่ยนใน Photoshop |
+| ผลลัพธ์ไม่ตรงขนาด | ตรวจหน่วยเป็น px และดูความละเอียดใน `21_DocumentInfo` |
+| สคริปต์หยุดกลาง batch | ตรวจว่าไฟล์ปลายทางไม่เปิดค้าง และลดจำนวนไฟล์เพื่อแยกหาสาเหตุ |
 
-**คำอธิบาย:**
-1. **Start:** เริ่มต้นทำงานเมื่อผู้ใช้สั่งรัน
-2. **Check Environment:** ตรวจสอบว่าเปิด Photoshop อยู่หรือไม่ หรือมีไฟล์งานเปิดอยู่หรือไม่
-3. **User Input:** รับค่าจากผู้ใช้ เช่น ขนาดที่ต้องการ, โฟลเดอร์รูปภาพ, หรือข้อความ
-4. **Process:** ทำงานตามลอจิก เช่น วนลูปไฟล์ในโฟลเดอร์ หรือจัดการ Layer
-5. **Output:** แสดงผลลัพธ์หรือบันทึกไฟล์ และแจ้งเตือนผู้ใช้เมื่อเสร็จสิ้น
+## โครงสร้างโครงการ
 
----
+แต่ละโฟลเดอร์มีสคริปต์หลักหนึ่งไฟล์ ไม่มี dependency ภายนอก จึงเหมาะกับการ copy ไปใช้ในเครื่องอื่นหรือปรับต่อใน ExtendScript Toolkit/VS Code
 
-## ❓ การแก้ไขปัญหาเบื้องต้น (Troubleshooting)
+## License
 
-| ปัญหา (Issue) | สาเหตุ (Cause) | วิธีแก้ไข (Solution) |
-| :--- | :--- | :--- |
-| **Script ไม่ทำงาน / Error** | ไม่ได้เปิดไฟล์งานไว้ก่อนรัน | ให้เปิดไฟล์รูปภาพหรือสร้างไฟล์ใหม่ก่อนรันสคริปต์ |
-| **หาไฟล์ไม่เจอ (File not found)** | Path ภาษาไทยหรือมีอักขระพิเศษ | ลองย้ายไฟล์ไปที่ Path ภาษาอังกฤษสั้นๆ หรือเปลี่ยนชื่อไฟล์ |
-| **Permission Denied** | สิทธิ์การเขียนไฟล์ไม่พอ | รัน Photoshop ในโหมด Administrator หรือย้ายโฟลเดอร์งานไปที่ Desktop/Documents |
-| **Dialog ไม่ขึ้น** | Photoshop บล็อก Dialog | ตรวจสอบว่าไม่ได้รัน Action อื่นค้างอยู่ หรือกด `Esc` เพื่อยกเลิก Dialog เก่า |
-
----
-
-## 📜 ลิขสิทธิ์ (License)
-
-โปรเจกต์นี้เผยแพร่ภายใต้สัญญาอนุญาตแบบ **MIT License**
-อนุญาตให้ใช้งาน ดัดแปลง และแจกจ่ายได้ฟรี ทั้งเพื่อการศึกษาและเชิงพาณิชย์
+MIT License — ใช้งาน ดัดแปลง และแจกจ่ายได้ โดยควรทดสอบกับไฟล์สำเนาและรับผิดชอบผลลัพธ์ก่อนใช้ใน production

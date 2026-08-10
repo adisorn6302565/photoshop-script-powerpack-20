@@ -1,0 +1,3 @@
+#target photoshop
+app.bringToFront();
+(function(){try{if(!app.documents.length)throw Error('Open a document first.');var d=app.activeDocument,n=d.layers.length,cols=Math.ceil(Math.sqrt(n)),cell=400,out=app.documents.add(cols*cell,Math.ceil(n/cols)*cell,72,'Layer Contact Sheet',NewDocumentMode.RGB,DocumentFill.WHITE);for(var i=0;i<n;i++){var c=d.duplicate(),l=c.layers[i];for(var j=0;j<c.layers.length;j++)c.layers[j].visible=(j===i);l.duplicate(out,ElementPlacement.PLACEATBEGINNING);c.close(SaveOptions.DONOTSAVECHANGES);}alert('Contact sheet created. Arrange/label duplicated layers as needed.');}catch(e){alert('Contact sheet layers: '+e.message);}}());
