@@ -1,3 +1,23 @@
 #target photoshop
+#include "../lib/common.jsxinc"
+// Add Border
+// Draws a solid N-px border inside the canvas edges on its own layer (color picker).
+
 app.bringToFront();
-(function(){try{if(!app.documents.length)throw Error('Open a document first.');var d=app.activeDocument,w=new Window('dialog','Add Border');w.add('statictext',undefined,'Width (px)');var x=w.add('edittext',undefined,'20');w.add('button',undefined,'Add');if(w.show()!=1)return;var n=parseInt(x.text,10);if(!(n>0))throw Error('Width must be positive.');var l=d.artLayers.add();l.name='Border';var c=new SolidColor();c.rgb.red=255;c.rgb.green=255;c.rgb.blue=255;d.selection.selectAll();d.selection.fill(c);d.selection.deselect();l.opacity=100;alert('Border layer created. Reduce canvas or mask the center to reveal the artwork.');}catch(e){alert('Add border: '+e.message);}}());
+
+PP.run('Add Border', function () {
+    var doc = PP.requireDoc();
+    var r = PP.form('Add Border', [{ key: 'w', label: 'Width (px)', value: 20, chars: 6 }]);
+    if (!r) PP.cancel();
+    var W = doc.width.as('px'), H = doc.height.as('px');
+    var bw = PP.num(r.w, 'Width', 1, Math.floor(Math.min(W, H) / 2) - 1);
+    var c = PP.pickColor('FFFFFF');
+    if (!c) PP.cancel();
+    doc.activeLayer = doc.layers[0];
+    var l = doc.artLayers.add();
+    l.name = 'Border ' + bw + 'px';
+    doc.selection.selectAll();
+    doc.selection.select([[bw, bw], [W - bw, bw], [W - bw, H - bw], [bw, H - bw]], SelectionType.DIMINISH);
+    doc.selection.fill(c);
+    doc.selection.deselect();
+});

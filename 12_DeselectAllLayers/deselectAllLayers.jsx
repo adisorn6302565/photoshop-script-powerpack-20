@@ -1,3 +1,15 @@
 #target photoshop
+#include "../lib/common.jsxinc"
+// Deselect Layers
+// Deselects all layers in the Layers panel.
+
 app.bringToFront();
-(function(){try{if(!app.documents.length)throw Error('Open a document first.');var d=app.activeDocument;for(var i=0;i<d.layers.length;i++)d.layers[i].selected=false;alert('Deselected top-level layers.');}catch(e){alert('Deselect layers: '+e.message);}}());
+
+PP.run('Deselect Layers', function () {
+    PP.requireDoc();
+    var ref = new ActionReference();
+    ref.putEnumerated(charIDToTypeID('Lyr '), charIDToTypeID('Ordn'), charIDToTypeID('Trgt'));
+    var d = new ActionDescriptor();
+    d.putReference(charIDToTypeID('null'), ref);
+    PP.exec('selectNoLayers', d);
+}, { history: false });

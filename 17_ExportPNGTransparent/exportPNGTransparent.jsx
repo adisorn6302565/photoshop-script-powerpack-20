@@ -1,3 +1,18 @@
 #target photoshop
+#include "../lib/common.jsxinc"
+// Export PNG
+// Exports a transparent PNG next to the PSD.
+
 app.bringToFront();
-(function(){try{if(!app.documents.length)throw Error('Open a document first.');var d=app.activeDocument,f=File.saveDialog('Save PNG','PNG:*.png');if(!f)return;var o=new PNGSaveOptions();o.compression=9;d.saveAs(f,o,true,Extension.LOWERCASE);alert('PNG exported with transparency preserved.');}catch(e){alert('Export PNG: '+e.message);}}());
+
+PP.run('Export PNG', function () {
+    var doc = PP.requireDoc();
+    var folder = PP.outputFolder(doc);
+    if (!folder) PP.cancel();
+    var file = PP.uniqueFile(folder, PP.safeName(PP.baseName(doc)), 'png');
+    PP.withCopy(doc, function (c) {
+        if (c.bitsPerChannel === BitsPerChannelType.THIRTYTWO) c.bitsPerChannel = BitsPerChannelType.SIXTEEN;
+        c.saveAs(file, PP.pngOptions(), true, Extension.LOWERCASE);
+    });
+    alert('Saved:\n' + file.fsName, 'PowerPack');
+}, { history: false });

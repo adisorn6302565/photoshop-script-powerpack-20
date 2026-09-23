@@ -1,0 +1,162 @@
+// Photoshop Script PowerPack — shared helpers.
+// Included by every numbered script via:  #include "../lib/common.jsxinc"
+// ExtendScript (ES3): no let/const, no arrow functions, no Array.prototype.map.
+
+var PP = PP || {};
+
+PP.VERSION = '2.0.0';
+
+/** Throws a friendly error when no document is open, otherwise returns the active one. */
+PP.requireDoc = function () {
+    if (!app.documents.length) throw new Error('Please open a document first.');
+    return app.activeDocument;
+};
+
+/** True when the document has been saved to disk at least once (has a folder). */
+PP.hasPath = function (doc) {
+    try { return !!doc.path; } catch (e) { return false; }
+};
+
+/** Folder next to the document, or ask the user when the document was never saved. */
+PP.outputFolder = function (doc, title) {
+    if (PP.hasPath(doc)) return Folder(doc.path);
+    return Folder.selectDialog(title || 'Choose output folder');
+};
+
+PP.baseName = function (doc) {
+    return doc.name.replace(/\.[^\.]+$/, '');
+};
+
+/** Replace characters that are illegal in Windows/macOS file names. */
+PP.safeName = function (name, fallback) {
+    var s = String(name || '').replace(/[\\/:*?"<>|]/g, '_').replace(/^\s+|\s+$/g, '');
+    return s || fallback || 'untitled';
+};
+
+/** Returns a File that does not exist yet: name.ext, name_2.ext, name_3.ext ... */
+PP.uniqueFile = function (folder, name, ext) {
+    var f = new File(folder + '/' + name + '.' + ext), n = 2;
+    while (f.exists) f = new File(folder + '/' + name + '_' + (n++) + '.' + ext);
+    return f;
+};
+
+PP.px = function (v) { return UnitValue(v, 'px'); };
+
+PP.rgb = function (r, g, b) {
+    var c = new SolidColor();
+    c.rgb.red = r; c.rgb.green = g; c.rgb.blue = b;
+    return c;
+};
+
+/** Opens the system color picker; returns a SolidColor or null when cancelled. */
+PP.pickColor = function (defaultHex) {
+    var v = $.colorPicker(parseInt(defaultHex || '000000', 16));
+    if (v < 0) return null;
+    return PP.rgb((v >> 16) & 255, (v >> 8) & 255, v & 255);
+};
+
+/**
+ * Small modal form. fields: [{key, label, value}] -> {key: string} or null on cancel.
+ */
+PP.form = function (title, fields) {
+    var w = new Window('dialog', title), inputs = {}, i;
+    w.alignChildren = 'fill';
+    var p = w.add('panel');
+    p.alignChildren = 'left';
+    for (i = 0; i < fields.length; i++) {
+        var g = p.add('group');
+        g.add('statictext', undefined, fields[i].label).preferredSize.width = 140;
+        var t = g.add('edittext', undefined, String(fields[i].value));
+        t.characters = fields[i].chars || 20;
+        inputs[fields[i].key] = t;
+        if (i === 0) t.active = true;
+    }
+    var b = w.add('group');
+    b.alignment = 'right';
+    b.add('button', undefined, 'Cancel', { name: 'cancel' });
+    b.add('button', undefined, 'OK', { name: 'ok' });
+    if (w.show() !== 1) return null;
+    var out = {};
+    for (var k in inputs) out[k] = inputs[k].text;
+    return out;
+};
+
+/** Parse a number and validate it is within [min, max]. */
+PP.num = function (text, label, min, max) {
+    var n = parseFloat(text);
+    if (isNaN(n) || n < min || n > max) throw new Error(label + ' must be between ' + min + ' and ' + max + '.');
+    return n;
+};
+
+PP.pngOptions = function () {
+    var o = new PNGSaveOptions();
+    o.compression = 6;
+    o.interlaced = false;
+    return o;
+};
+
+PP.jpgOptions = function (quality) {
+    var o = new JPEGSaveOptions();
+    o.quality = quality || 10;
+    o.embedColorProfile = true;
+    o.formatOptions = FormatOptions.STANDARDBASELINE;
+    return o;
+};
+
+/** Duplicate doc, run fn(copy), always close the copy. */
+PP.withCopy = function (doc, fn) {
+    var copy = doc.duplicate();
+    try { return fn(copy); }
+    finally { copy.close(SaveOptions.DONOTSAVECHANGES); app.activeDocument = doc; }
+};
+
+/** Collect every layer (recursively) in a container. */
+PP.allLayers = function (container, out) {
+    out = out || [];
+    for (var i = 0; i < container.layers.length; i++) {
+        var l = container.layers[i];
+        out.push(l);
+        if (l.typename === 'LayerSet') PP.allLayers(l, out);
+    }
+    return out;
+};
+
+/**
+ * Run fn as a single undoable history step (one Ctrl+Z), reporting errors in an alert.
+ * opts.history: false for scripts that do not modify the active document.
+ */
+PP.run = function (title, fn, opts) {
+    opts = opts || {};
+    var prevUnits = app.preferences.rulerUnits;
+    var prevDialogs = app.displayDialogs;
+    app.preferences.rulerUnits = Units.PIXELS;
+    app.displayDialogs = DialogModes.NO;
+    PP._error = null;
+    // suspendHistory evaluates a string and swallows exceptions, so capture them here.
+    PP._task = function () { try { fn(); } catch (e) { PP._error = e; } };
+    try {
+        if (opts.history !== false && app.documents.length) {
+            app.activeDocument.suspendHistory(title, 'PP._task()');
+        } else {
+            PP._task();
+        }
+        if (PP._error) throw PP._error;
+    } catch (e) {
+        if (e.message !== 'cancel') {
+            alert(title + '\n\n' + e.message + (e.line ? '\n(line ' + e.line + ')' : ''), 'PowerPack', true);
+        }
+    } finally {
+        PP._task = null;
+        PP._error = null;
+        app.preferences.rulerUnits = prevUnits;
+        app.displayDialogs = prevDialogs;
+    }
+};
+
+/** Throw this to stop silently when the user cancels a dialog. */
+PP.cancel = function () { throw new Error('cancel'); };
+
+/** Action Manager shortcut: executeAction by string ID. */
+PP.exec = function (id, desc) {
+    return executeAction(stringIDToTypeID(id), desc || new ActionDescriptor(), DialogModes.NO);
+};

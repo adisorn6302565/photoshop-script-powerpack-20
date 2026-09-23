@@ -1,3 +1,15 @@
 #target photoshop
+#include "../lib/common.jsxinc"
+// Select All Layers
+// Selects every layer in the Layers panel (same as Alt+Ctrl+A).
+
 app.bringToFront();
-(function(){try{if(!app.documents.length)throw Error('Open a document first.');var d=app.activeDocument;for(var i=0;i<d.layers.length;i++)d.layers[i].selected=true;alert('Selected all top-level layers.');}catch(e){alert('Select layers: '+e.message);}}());
+
+PP.run('Select All Layers', function () {
+    PP.requireDoc();
+    var ref = new ActionReference();
+    ref.putEnumerated(charIDToTypeID('Lyr '), charIDToTypeID('Ordn'), charIDToTypeID('Trgt'));
+    var d = new ActionDescriptor();
+    d.putReference(charIDToTypeID('null'), ref);
+    PP.exec('selectAllLayers', d);
+}, { history: false });

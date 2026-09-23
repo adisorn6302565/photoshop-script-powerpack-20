@@ -12,7 +12,7 @@ function main() {
         // capture the currently active document
         var doc = app.activeDocument;
         // document must be saved to determine the export folder
-        if (!doc.saved) {
+        if (!hasSavedPath(doc)) {
             alert('Please save the document before exporting resized versions.');
             return;
         }
@@ -31,8 +31,11 @@ function main() {
             var target = targets[i];
             // duplicate the document so we can resize non-destructively
             var duplicate = doc.duplicate();
-            // resize the duplicate to the target dimensions
-            duplicate.resizeImage(UnitValue(target.width, 'px'), UnitValue(target.height, 'px'), duplicate.resolution, ResampleMethod.BICUBIC);
+            // scale to COVER the target (no stretching), then center-crop the overflow
+            var scale = Math.max(target.width / duplicate.width.as('px'), target.height / duplicate.height.as('px'));
+            duplicate.resizeImage(UnitValue(Math.ceil(duplicate.width.as('px') * scale), 'px'),
+                UnitValue(Math.ceil(duplicate.height.as('px') * scale), 'px'), duplicate.resolution, ResampleMethod.BICUBIC);
+            duplicate.resizeCanvas(UnitValue(target.width, 'px'), UnitValue(target.height, 'px'), AnchorPosition.MIDDLECENTER);
             // build the output file name with the size label
             var fileName = baseName + '_' + target.label + '_' + target.width + 'x' + target.height + '.png';
             // open the PNG save options
@@ -56,3 +59,8 @@ function main() {
 
 // start the resizing routine
 main();
+
+function hasSavedPath(doc) {
+    // doc.saved only means "no unsaved changes"; doc.path throws for never-saved documents
+    try { return !!doc.path; } catch (e) { return false; }
+}

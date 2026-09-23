@@ -16,7 +16,7 @@ function main() {
         }
         // ensure the active document is saved so we know where to write new files
         var doc = app.activeDocument;
-        if (!doc.saved) {
+        if (!hasSavedPath(doc)) {
             alert('Please save the document before running the text loader.');
             return;
         }
@@ -84,3 +84,8 @@ function findLayerByName(container, name) {
 
 // begin loading text into copies
 main();
+
+function hasSavedPath(doc) {
+    // doc.saved only means "no unsaved changes"; doc.path throws for never-saved documents
+    try { return !!doc.path; } catch (e) { return false; }
+}

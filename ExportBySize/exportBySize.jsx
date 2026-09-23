@@ -12,7 +12,7 @@ function main() {
         // capture the active document for export
         var doc = app.activeDocument;
         // determine where to save exports; require saved doc for path
-        if (!doc.saved) {
+        if (!hasSavedPath(doc)) {
             alert('Please save the document so exports can be written next to it.');
             return;
         }
@@ -58,3 +58,8 @@ function main() {
 
 // start the export routine
 main();
+
+function hasSavedPath(doc) {
+    // doc.saved only means "no unsaved changes"; doc.path throws for never-saved documents
+    try { return !!doc.path; } catch (e) { return false; }
+}

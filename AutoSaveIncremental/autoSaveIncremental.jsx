@@ -12,14 +12,15 @@ function main() {
         // grab the active document to operate on
         var doc = app.activeDocument;
         // ensure the document has been saved at least once
-        if (!doc.saved) {
+        if (!hasSavedPath(doc)) {
             alert('Please save the document once before using incremental saving.');
             return;
         }
         // capture the folder path of the original document
         var folder = Folder(doc.path);
         // compute the base name without extension
-        var baseName = doc.name.replace(/\.[^\.]+$/, '');
+        var baseName = doc.name.replace(/\.[^\.]+$/, '').replace(/_v\d+$/i, '');
+        // (strip an existing _vN so saving from name_v3.psd gives name_v4.psd, not name_v3_v1.psd)
         // search for existing versioned files and determine the next number
         var existing = folder.getFiles(baseName + '_v*.psd');
         var highest = 0;
@@ -46,3 +47,7 @@ function main() {
 
 // begin the incremental save
 main();
+function hasSavedPath(doc) {
+    // doc.saved only means "no unsaved changes"; doc.path throws for never-saved documents
+    try { return !!doc.path; } catch (e) { return false; }
+}

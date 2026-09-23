@@ -1,3 +1,19 @@
 #target photoshop
+#include "../lib/common.jsxinc"
+// Export TIFF
+// Exports a layered, LZW-compressed TIFF for print.
+
 app.bringToFront();
-(function(){try{if(!app.documents.length)throw Error('Open a document first.');var f=File.saveDialog('Save TIFF','TIFF:*.tif');if(!f)return;var o=new TiffSaveOptions();o.imageCompression=TIFFEncoding.TIFFLZW;app.activeDocument.saveAs(f,o,true,Extension.LOWERCASE);alert('TIFF exported with LZW compression.');}catch(e){alert('Export TIFF: '+e.message);}}());
+
+PP.run('Export TIFF', function () {
+    var doc = PP.requireDoc();
+    var folder = PP.outputFolder(doc);
+    if (!folder) PP.cancel();
+    var file = PP.uniqueFile(folder, PP.safeName(PP.baseName(doc)), 'tif');
+    var o = new TiffSaveOptions();
+    o.imageCompression = TIFFEncoding.TIFFLZW;
+    o.layers = true;
+    o.embedColorProfile = true;
+    doc.saveAs(file, o, true, Extension.LOWERCASE);
+    alert('Saved:\n' + file.fsName, 'PowerPack');
+}, { history: false });

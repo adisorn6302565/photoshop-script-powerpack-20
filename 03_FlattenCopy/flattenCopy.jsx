@@ -1,3 +1,12 @@
 #target photoshop
+#include "../lib/common.jsxinc"
+// Flatten Copy
+// Creates a flattened duplicate document; the original stays layered.
+
 app.bringToFront();
-(function(){try{if(!app.documents.length)throw Error('Open a document first.');var c=app.activeDocument.duplicate();c.flatten();c.activeLayer.name='Flattened Copy';alert('Created flattened copy: '+c.name); }catch(e){alert('Flatten copy: '+e.message);}}());
+
+PP.run('Flatten Copy', function () {
+    var doc = PP.requireDoc();
+    var copy = doc.duplicate(PP.baseName(doc) + '_flat', false);
+    copy.flatten();
+}, { history: false });

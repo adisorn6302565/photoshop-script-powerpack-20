@@ -1,3 +1,16 @@
 #target photoshop
+#include "../lib/common.jsxinc"
+// Stamp Visible
+// Merges all visible layers into a NEW layer on top (Ctrl+Alt+Shift+E); originals are untouched.
+
 app.bringToFront();
-(function(){try{if(!app.documents.length)throw Error('Open a document first.');var d=app.activeDocument;d.activeLayer=d.layers[0];var l=d.mergeVisible();l.name='Merged Visible Copy';alert('Merged visible layers into a new document layer.');}catch(e){alert('Merge visible: '+e.message);}}());
+
+PP.run('Stamp Visible', function () {
+    var doc = PP.requireDoc();
+    doc.activeLayer = doc.layers[0];
+    doc.artLayers.add();                         // empty target layer on top
+    var d = new ActionDescriptor();
+    d.putBoolean(stringIDToTypeID('duplicate'), true);
+    PP.exec('mergeVisible', d);                  // "stamp" visible pixels into the new layer
+    doc.activeLayer.name = 'Stamp Visible';
+});

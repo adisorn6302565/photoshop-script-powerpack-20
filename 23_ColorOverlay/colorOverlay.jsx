@@ -1,3 +1,30 @@
 #target photoshop
+#include "../lib/common.jsxinc"
+// Color Overlay
+// Adds an editable Solid Color fill layer with a picked color, blend mode Soft Light.
+
 app.bringToFront();
-(function(){try{if(!app.documents.length)throw Error('Open a document first.');var d=app.activeDocument,l=d.artLayers.add();l.name='Color Overlay';var c=new SolidColor();c.rgb.red=255;c.rgb.green=0;c.rgb.blue=0;d.selection.selectAll();d.selection.fill(c);d.selection.deselect();l.blendMode=BlendMode.SOFTLIGHT;l.opacity=20;alert('Soft-light color overlay created.');}catch(e){alert('Color overlay: '+e.message);}}());
+
+PP.run('Color Overlay', function () {
+    var doc = PP.requireDoc();
+    var c = PP.pickColor('FF8800');
+    if (!c) PP.cancel();
+    var color = new ActionDescriptor();
+    color.putDouble(charIDToTypeID('Rd  '), c.rgb.red);
+    color.putDouble(charIDToTypeID('Grn '), c.rgb.green);
+    color.putDouble(charIDToTypeID('Bl  '), c.rgb.blue);
+    var fill = new ActionDescriptor();
+    fill.putObject(charIDToTypeID('Clr '), charIDToTypeID('RGBC'), color);
+    var layer = new ActionDescriptor();
+    layer.putObject(charIDToTypeID('Type'), stringIDToTypeID('solidColorLayer'), fill);
+    var ref = new ActionReference();
+    ref.putClass(stringIDToTypeID('contentLayer'));
+    var d = new ActionDescriptor();
+    d.putReference(charIDToTypeID('null'), ref);
+    d.putObject(charIDToTypeID('Usng'), stringIDToTypeID('contentLayer'), layer);
+    PP.exec('make', d);
+    var l = doc.activeLayer;
+    l.name = 'Color Overlay';
+    l.blendMode = BlendMode.SOFTLIGHT;
+    l.opacity = 30;
+});

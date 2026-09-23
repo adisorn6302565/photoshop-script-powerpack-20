@@ -1,3 +1,11 @@
 #target photoshop
+#include "../lib/common.jsxinc"
+// Toggle Visibility
+// Shows/hides the active layer.
+
 app.bringToFront();
-(function(){try{if(!app.documents.length)throw Error('Open a document first.');var l=app.activeDocument.activeLayer;l.visible=!l.visible;alert(l.name+' is now '+(l.visible?'visible':'hidden')+'.');}catch(e){alert('Toggle visibility: '+e.message);}}());
+
+PP.run('Toggle Visibility', function () {
+    var l = PP.requireDoc().activeLayer;
+    l.visible = !l.visible;
+});

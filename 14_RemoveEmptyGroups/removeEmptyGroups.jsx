@@ -1,3 +1,20 @@
 #target photoshop
+#include "../lib/common.jsxinc"
+// Remove Empty Groups
+// Deletes groups that contain no layers (recursively, deepest first).
+
 app.bringToFront();
-(function(){try{if(!app.documents.length)throw Error('Open a document first.');var n=0;function walk(c){for(var i=c.layers.length-1;i>=0;i--){var l=c.layers[i];if(l.typename==='LayerSet'){walk(l);if(l.layers.length===0){l.remove();n++;}}}}walk(app.activeDocument);alert('Removed '+n+' empty groups.');}catch(e){alert('Remove empty groups: '+e.message);}}());
+
+PP.run('Remove Empty Groups', function () {
+    var doc = PP.requireDoc();
+    var removed = 0;
+    function walk(container) {
+        for (var i = container.layerSets.length - 1; i >= 0; i--) {
+            var g = container.layerSets[i];
+            walk(g);
+            if (g.layers.length === 0) { g.remove(); removed++; }
+        }
+    }
+    walk(doc);
+    alert('Removed ' + removed + ' empty group(s).', 'PowerPack');
+});

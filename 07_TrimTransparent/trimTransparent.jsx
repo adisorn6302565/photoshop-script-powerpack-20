@@ -1,3 +1,11 @@
 #target photoshop
+#include "../lib/common.jsxinc"
+// Trim Transparent
+// Crops away transparent pixels on all four sides.
+
 app.bringToFront();
-(function(){try{if(!app.documents.length)throw Error('Open a document first.');app.activeDocument.trim(TrimType.TRANSPARENT,true,true,true,true);alert('Transparent edges trimmed.');}catch(e){alert('Trim transparent: '+e.message);}}());
+
+PP.run('Trim Transparent', function () {
+    var doc = PP.requireDoc();
+    doc.trim(TrimType.TRANSPARENT, true, true, true, true);
+});

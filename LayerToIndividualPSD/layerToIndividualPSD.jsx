@@ -12,7 +12,7 @@ function main() {
         // capture the currently active document
         var doc = app.activeDocument;
         // require the document to be saved so a path exists for export
-        if (!doc.saved) {
+        if (!hasSavedPath(doc)) {
             alert('Please save the document before running the layer export.');
             return;
         }
@@ -99,3 +99,7 @@ function sanitizeName(value) {
 
 // start execution
 main();
+function hasSavedPath(doc) {
+    // doc.saved only means "no unsaved changes"; doc.path throws for never-saved documents
+    try { return !!doc.path; } catch (e) { return false; }
+}
