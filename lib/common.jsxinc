@@ -29,7 +29,7 @@ PP.baseName = function (doc) {
 
 /** Replace characters that are illegal in Windows/macOS file names. */
 PP.safeName = function (name, fallback) {
-    var s = String(name || '').replace(/[\\/:*?"<>|]/g, '_').replace(/^\s+|\s+$/g, '');
+    var s = String(name || '').replace(/[\\\/:*?"<>|]/g, '_').replace(/^\s+|\s+$/g, '');
     return s || fallback || 'untitled';
 };
 
