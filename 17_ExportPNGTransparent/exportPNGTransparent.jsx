@@ -14,5 +14,5 @@ PP.run('Export PNG', function () {
         if (c.bitsPerChannel === BitsPerChannelType.THIRTYTWO) c.bitsPerChannel = BitsPerChannelType.SIXTEEN;
         c.saveAs(file, PP.pngOptions(), true, Extension.LOWERCASE);
     });
-    alert('Saved:\n' + file.fsName, 'PowerPack');
+    alert('Saved:\n' + file.fsName, 'KANAO PowerPack');
 }, { history: false });

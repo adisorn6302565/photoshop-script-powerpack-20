@@ -15,5 +15,5 @@ PP.run('Export TIFF', function () {
     o.layers = true;
     o.embedColorProfile = true;
     doc.saveAs(file, o, true, Extension.LOWERCASE);
-    alert('Saved:\n' + file.fsName, 'PowerPack');
+    alert('Saved:\n' + file.fsName, 'KANAO PowerPack');
 }, { history: false });

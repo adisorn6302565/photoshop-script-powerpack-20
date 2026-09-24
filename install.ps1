@@ -1,5 +1,5 @@
-﻿# Photoshop Script PowerPack — installer
-# Copies every script into each Photoshop's Presets\Scripts (as "PowerPack - *.jsx") plus Presets\lib.
+﻿# KANAO Photoshop PowerPack — installer
+# Copies every script into each Photoshop's Presets\Scripts (as "KANAO PowerPack - *.jsx") plus Presets\lib.
 # Usage: right-click install.bat > Run as administrator   (or: powershell -ExecutionPolicy Bypass -File install.ps1)
 param(
     [switch]$Uninstall,
@@ -20,7 +20,8 @@ if (-not $isAdmin -and -not $PresetsPath) {
     exit
 }
 
-$Prefix = 'PowerPack - '
+$Prefix = 'KANAO PowerPack - '
+$OldPrefix = 'PowerPack - '  # files from older installs
 
 $roots = @("$env:ProgramFiles\Adobe", "${env:ProgramFiles(x86)}\Adobe") | Where-Object { $_ -and (Test-Path $_) }
 $presets = if ($PresetsPath) { $PresetsPath } else { foreach ($r in $roots) {
@@ -45,10 +46,11 @@ foreach ($p in $presets) {
     $scriptDir = Join-Path $p 'Scripts'
     $libDir = Join-Path $p 'lib'
     Get-ChildItem $scriptDir -Filter "$Prefix*.jsx" | Remove-Item -Force
+    Get-ChildItem $scriptDir -Filter "$OldPrefix*.jsx" | Remove-Item -Force
     if (Test-Path (Join-Path $libDir 'common.jsxinc')) { Remove-Item $libDir -Recurse -Force }
 
     if ($Uninstall) {
-        Write-Host "Removed PowerPack from $scriptDir" -ForegroundColor Green
+        Write-Host "Removed KANAO PowerPack from $scriptDir" -ForegroundColor Green
         continue
     }
 
@@ -65,6 +67,6 @@ if ($Uninstall) {
     Write-Host 'Uninstalled. Restart Photoshop.' -ForegroundColor Cyan
 }
 else {
-    Write-Host 'Done. Restart Photoshop, then open File > Scripts > "PowerPack - ..."' -ForegroundColor Cyan
+    Write-Host 'Done. Restart Photoshop, then open File > Scripts > "KANAO PowerPack - ..."' -ForegroundColor Cyan
 }
 if (-not $PresetsPath) { Read-Host 'Press Enter to close' }

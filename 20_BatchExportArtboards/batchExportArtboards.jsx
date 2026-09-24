@@ -25,5 +25,5 @@ PP.run('Export Groups/Artboards', function () {
             count++;
         }
     });
-    alert('Exported ' + count + ' group(s) to:\n' + folder.fsName, 'PowerPack');
+    alert('Exported ' + count + ' group(s) to:\n' + folder.fsName, 'KANAO PowerPack');
 }, { history: false });

@@ -34,7 +34,7 @@ PP.run('Gradient Map', function () {
         return t;
     }
     var grad = new ActionDescriptor();
-    grad.putString(charIDToTypeID('Nm  '), 'PowerPack');
+    grad.putString(charIDToTypeID('Nm  '), 'KANAO PowerPack');
     grad.putEnumerated(charIDToTypeID('GrdF'), charIDToTypeID('GrdF'), charIDToTypeID('CstS'));
     grad.putDouble(charIDToTypeID('Intr'), 4096);
     var colors = new ActionList();

@@ -1,6 +1,6 @@
-# Photoshop Script PowerPack 50
+# KANAO Photoshop PowerPack 50
 
-[![Syntax check](https://github.com/adisorn6302565/photoshop-script-powerpack-20/actions/workflows/check.yml/badge.svg)](https://github.com/adisorn6302565/photoshop-script-powerpack-20/actions/workflows/check.yml)
+[![Syntax check](https://github.com/adisorn6302565/KANAO-Photoshop-PowerPack/actions/workflows/check.yml/badge.svg)](https://github.com/adisorn6302565/KANAO-Photoshop-PowerPack/actions/workflows/check.yml)
 ![Photoshop](https://img.shields.io/badge/Photoshop-CC%202018%2B-31A8FF)
 ![ExtendScript](https://img.shields.io/badge/ExtendScript-ES3-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -27,9 +27,9 @@
 
 ## เริ่มใช้งานใน 1 นาที
 
-1. ดาวน์โหลด **`PhotoshopScriptPowerPack-vX.Y.Z.zip`** จากหน้า [**Releases**](../../releases/latest) แล้วแตกไฟล์
+1. ดาวน์โหลด **`KANAO-Photoshop-PowerPack-vX.Y.Z.zip`** จากหน้า [**Releases**](../../releases/latest) แล้วแตกไฟล์
 2. ปิด Photoshop → ดับเบิลคลิก **`install.bat`** → กด **Yes** ที่หน้าต่าง UAC
-3. เปิด Photoshop → เมนู **File › Scripts › `PowerPack - …`** จะมีสคริปต์ครบ 50 ตัว
+3. เปิด Photoshop → เมนู **File › Scripts › `KANAO PowerPack - …`** จะมีสคริปต์ครบ 50 ตัว
 4. ถ้าผลไม่ถูกใจ กด **Ctrl+Z** ครั้งเดียวก็ย้อนกลับทั้งหมด
 
 ถอนการติดตั้ง: ดับเบิลคลิก **`uninstall.bat`**
@@ -38,7 +38,7 @@
 flowchart LR
     Z[ZIP จาก Releases] --> B[install.bat]
     B -->|UAC| P[install.ps1]
-    P -->|หา Photoshop ทุกเวอร์ชัน| S["Presets\Scripts\<br/>PowerPack - *.jsx (50 ไฟล์)"]
+    P -->|หา Photoshop ทุกเวอร์ชัน| S["Presets\Scripts\<br/>KANAO PowerPack - *.jsx (50 ไฟล์)"]
     P --> L["Presets\lib\<br/>common.jsxinc"]
     S -. "#include ../lib" .-> L
     S --> M[File › Scripts เมนู]
@@ -52,7 +52,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    subgraph Repo["photoshop-script-powerpack-20/"]
+    subgraph Repo["KANAO-Photoshop-PowerPack/"]
         direction TB
         LIB["lib/common.jsxinc<br/><i>PP.* helpers</i>"]
         N["01_… – 30_…<br/>30 numbered scripts"]
@@ -296,13 +296,13 @@ flowchart LR
 1. ดาวน์โหลด ZIP ล่าสุดจาก [Releases](../../releases/latest) แล้วแตกไฟล์
 2. ปิด Photoshop
 3. ดับเบิลคลิก `install.bat` → กด Yes ที่ UAC
-4. เปิด Photoshop → `File › Scripts › PowerPack - …`
+4. เปิด Photoshop → `File › Scripts › KANAO PowerPack - …`
 
 ตัวติดตั้งจะหา Photoshop **ทุกเวอร์ชัน** ใน `Program Files\Adobe` แล้ววาง:
 
 | ไฟล์ | ปลายทาง |
 |---|---|
-| สคริปต์ 50 ตัว | `…\Adobe Photoshop <รุ่น>\Presets\Scripts\PowerPack - <ชื่อ>.jsx` |
+| สคริปต์ 50 ตัว | `…\Adobe Photoshop <รุ่น>\Presets\Scripts\KANAO PowerPack - <ชื่อ>.jsx` |
 | ไลบรารีกลาง | `…\Adobe Photoshop <รุ่น>\Presets\lib\common.jsxinc` |
 
 - ถอนการติดตั้ง: `uninstall.bat`
@@ -324,7 +324,7 @@ powershell -ExecutionPolicy Bypass -File install.ps1 -PresetsPath "D:\Apps\Adobe
 ```bash
 PS="/Applications/Adobe Photoshop 2025/Presets"
 mkdir -p "$PS/lib" && cp lib/common.jsxinc "$PS/lib/"
-for d in */; do f=$(ls "$d"*.jsx 2>/dev/null | head -1); [ -n "$f" ] && cp "$f" "$PS/Scripts/PowerPack - ${d%/}.jsx"; done
+for d in */; do f=$(ls "$d"*.jsx 2>/dev/null | head -1); [ -n "$f" ] && cp "$f" "$PS/Scripts/KANAO PowerPack - ${d%/}.jsx"; done
 ```
 
 แล้ว restart Photoshop
@@ -367,7 +367,7 @@ PP.run('My Script', function () {
 - ก่อน commit รัน `node tools/check-syntax.js` (CI จะรันให้ทุก push)
 
 ```text
-photoshop-script-powerpack-20/
+KANAO-Photoshop-PowerPack/
 ├── lib/
 │   └── common.jsxinc          # helpers ที่ 01–30 ใช้ร่วมกัน
 ├── 01_DuplicateActiveLayer/ … 30_BackupDocument/

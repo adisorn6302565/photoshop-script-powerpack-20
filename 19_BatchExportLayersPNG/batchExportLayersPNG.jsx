@@ -27,5 +27,5 @@ PP.run('Export Layers to PNG', function () {
             count++;
         }
     });
-    alert('Exported ' + count + ' layer(s) to:\n' + folder.fsName, 'PowerPack');
+    alert('Exported ' + count + ' layer(s) to:\n' + folder.fsName, 'KANAO PowerPack');
 }, { history: false });

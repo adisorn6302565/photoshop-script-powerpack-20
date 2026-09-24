@@ -20,5 +20,5 @@ PP.run('Export JPEG', function () {
         c.convertProfile('sRGB IEC61966-2.1', Intent.RELATIVECOLORIMETRIC, true, true);
         c.saveAs(file, PP.jpgOptions(q), true, Extension.LOWERCASE);
     });
-    alert('Saved:\n' + file.fsName, 'PowerPack');
+    alert('Saved:\n' + file.fsName, 'KANAO PowerPack');
 }, { history: false });

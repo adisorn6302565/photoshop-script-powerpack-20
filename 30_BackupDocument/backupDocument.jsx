@@ -19,5 +19,5 @@ PP.run('Backup Document', function () {
     o.embedColorProfile = true;
     o.alphaChannels = true;
     doc.saveAs(file, o, true, Extension.LOWERCASE);
-    alert('Backup saved:\n' + file.fsName, 'PowerPack');
+    alert('Backup saved:\n' + file.fsName, 'KANAO PowerPack');
 }, { history: false });

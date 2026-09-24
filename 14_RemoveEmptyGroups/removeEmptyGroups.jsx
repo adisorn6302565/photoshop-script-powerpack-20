@@ -16,5 +16,5 @@ PP.run('Remove Empty Groups', function () {
         }
     }
     walk(doc);
-    alert('Removed ' + removed + ' empty group(s).', 'PowerPack');
+    alert('Removed ' + removed + ' empty group(s).', 'KANAO PowerPack');
 });
