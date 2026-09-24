@@ -27,10 +27,22 @@
 
 ## เริ่มใช้งานใน 1 นาที
 
-1. ดาวน์โหลด repo (`Code > Download ZIP`) แล้วแตกไฟล์ **ทั้งโฟลเดอร์** (สคริปต์ `01`–`30` ต้องใช้โฟลเดอร์ `lib/` ด้วย)
-2. เปิด Photoshop และเปิดไฟล์งาน
-3. `File > Scripts > Browse...` → เลือกไฟล์ `.jsx` เช่น `16_ExportJPG/exportJPG.jsx`
-4. ถ้าผลไม่ถูกใจ กด **Ctrl+Z** (Cmd+Z) ครั้งเดียวก็ย้อนกลับทั้งหมด
+1. ดาวน์โหลด **`PhotoshopScriptPowerPack-vX.Y.Z.zip`** จากหน้า [**Releases**](../../releases/latest) แล้วแตกไฟล์
+2. ปิด Photoshop → ดับเบิลคลิก **`install.bat`** → กด **Yes** ที่หน้าต่าง UAC
+3. เปิด Photoshop → เมนู **File › Scripts › `PowerPack - …`** จะมีสคริปต์ครบ 50 ตัว
+4. ถ้าผลไม่ถูกใจ กด **Ctrl+Z** ครั้งเดียวก็ย้อนกลับทั้งหมด
+
+ถอนการติดตั้ง: ดับเบิลคลิก **`uninstall.bat`**
+
+```mermaid
+flowchart LR
+    Z[ZIP จาก Releases] --> B[install.bat]
+    B -->|UAC| P[install.ps1]
+    P -->|หา Photoshop ทุกเวอร์ชัน| S["Presets\Scripts\<br/>PowerPack - *.jsx (50 ไฟล์)"]
+    P --> L["Presets\lib\<br/>common.jsxinc"]
+    S -. "#include ../lib" .-> L
+    S --> M[File › Scripts เมนู]
+```
 
 ---
 
@@ -279,22 +291,51 @@ flowchart LR
 
 ## การติดตั้ง
 
-### แบบ Browse (แนะนำ)
+### วิธีที่ 1 — ตัวติดตั้งอัตโนมัติ (Windows, แนะนำ)
 
-`File > Scripts > Browse...` แล้วเลือกไฟล์ `.jsx` จากโฟลเดอร์ที่แตกไว้ — ไม่ต้องติดตั้งอะไร
+1. ดาวน์โหลด ZIP ล่าสุดจาก [Releases](../../releases/latest) แล้วแตกไฟล์
+2. ปิด Photoshop
+3. ดับเบิลคลิก `install.bat` → กด Yes ที่ UAC
+4. เปิด Photoshop → `File › Scripts › PowerPack - …`
 
-### แบบถาวร (ให้ขึ้นในเมนู File > Scripts)
+ตัวติดตั้งจะหา Photoshop **ทุกเวอร์ชัน** ใน `Program Files\Adobe` แล้ววาง:
 
-คัดลอก **ทั้งโฟลเดอร์ repo** (รวม `lib/`) ไปไว้ที่:
-
-| OS | ที่อยู่ |
+| ไฟล์ | ปลายทาง |
 |---|---|
-| Windows | `C:\Program Files\Adobe\Adobe Photoshop <รุ่น>\Presets\Scripts\` |
-| macOS | `/Applications/Adobe Photoshop <รุ่น>/Presets/Scripts/` |
+| สคริปต์ 50 ตัว | `…\Adobe Photoshop <รุ่น>\Presets\Scripts\PowerPack - <ชื่อ>.jsx` |
+| ไลบรารีกลาง | `…\Adobe Photoshop <รุ่น>\Presets\lib\common.jsxinc` |
+
+- ถอนการติดตั้ง: `uninstall.bat`
+- อัปเดตเวอร์ชัน: รัน `install.bat` จาก ZIP ใหม่ทับได้เลย (ลบของเก่าให้อัตโนมัติ)
+- Photoshop ติดตั้งไว้ที่อื่น:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1 -PresetsPath "D:\Apps\Adobe Photoshop 2025\Presets"
+```
+
+### วิธีที่ 2 — Browse (ไม่ต้องติดตั้ง, ใช้ได้ทั้ง Windows/macOS)
+
+`File › Scripts › Browse...` แล้วเลือกไฟล์ `.jsx` จากโฟลเดอร์ที่แตกไว้
+
+> ⚠️ อย่าย้ายไฟล์ `.jsx` ของ `01`–`30` ออกจากโฟลเดอร์เดิม เพราะต้องหา `../lib/common.jsxinc` เจอ ไม่งั้นจะขึ้น `Unable to open file`
+
+### วิธีที่ 3 — ติดตั้งเองบน macOS
+
+```bash
+PS="/Applications/Adobe Photoshop 2025/Presets"
+mkdir -p "$PS/lib" && cp lib/common.jsxinc "$PS/lib/"
+for d in */; do f=$(ls "$d"*.jsx 2>/dev/null | head -1); [ -n "$f" ] && cp "$f" "$PS/Scripts/PowerPack - ${d%/}.jsx"; done
+```
 
 แล้ว restart Photoshop
 
-> ⚠️ ถ้าคัดลอกเฉพาะไฟล์ `.jsx` ของ `01`–`30` โดยไม่มี `lib/` จะเจอ error `Unable to open file: ../lib/common.jsxinc` — โครงสร้างต้องเป็น `<โฟลเดอร์ใดก็ได้>/lib/common.jsxinc` คู่กับ `<โฟลเดอร์ใดก็ได้>/16_ExportJPG/exportJPG.jsx`
+### สร้าง ZIP สำหรับแจกเอง (build)
+
+push tag แล้ว GitHub Actions จะตรวจ syntax และสร้าง ZIP แนบในหน้า Releases ให้อัตโนมัติ:
+
+```bash
+git tag v2.0.0 && git push origin v2.0.0
+```
 
 ### ผูกคีย์ลัด
 
@@ -331,8 +372,9 @@ photoshop-script-powerpack-20/
 │   └── common.jsxinc          # helpers ที่ 01–30 ใช้ร่วมกัน
 ├── 01_DuplicateActiveLayer/ … 30_BackupDocument/
 ├── AutoColorCorrection/ … TypographyScatter/   # สคริปต์เดี่ยว
+├── install.bat / uninstall.bat / install.ps1   # ตัวติดตั้ง
 ├── tools/check-syntax.js      # ตรวจ syntax ทุกไฟล์
-└── .github/workflows/check.yml
+└── .github/workflows/         # check.yml (CI) · release.yml (ZIP)
 ```
 
 ---
